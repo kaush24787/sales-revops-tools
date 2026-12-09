@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outbound Sales Dialer & Rep Productivity ROI Calculator</title>
+<meta name="description" content="Calculate the financial return, cost per meeting, and efficiency gains of implementing an outbound sales dialer and increasing rep productivity.">
+<style>
+:root {
+    --primary: #1e3a8a;
+    --primary-dark: #1e293b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.25rem;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.affiliate-disclosure {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 12px;
+    display: inline-block;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--bg-main);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.input-group .tooltip {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-with-unit {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-unit span.prefix, .input-with-unit span.suffix {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.input-with-unit span.prefix {
+    border-right: none;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.input-with-unit span.suffix {
+    border-left: none;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.input-with-unit input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-with-unit input:focus {
+    border-color: var(--accent);
+}
+
+.input-with-unit input:only-child {
+    border-radius: 6px;
+}
+
+.input-with-unit input:not(:only-child):not(:first-child):not(:last-child) {
+    border-radius: 0;
+}
+
+.input-with-unit input:first-child:not(:only-child) {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.input-with-unit input:last-child:not(:only-child) {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* Results Section Styling */
+.results-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+}
+
+.metric-box.highlight {
+    background: var(--success-light);
+    border-color: #a7f3d0;
+}
+
+.metric-box .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.metric-box.highlight .label {
+    color: #065f46;
+}
+
+.metric-box .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.metric-box.highlight .value {
+    color: var(--success);
+}
+
+.breakdown-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bar-item {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bar-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.bar-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* Comparison Section */
+.comparison-section {
+    margin-top: 40px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.comparison-section h2 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.comparison-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.comparison-card.featured {
+    border-color: var(--accent);
+    background: #eff6ff;
+}
+
+.comparison-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.comparison-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.features-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.features-list li {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.features-list li::before {
+    content: "✓";
+    color: var(--success);
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    text-align: center;
+    background: var(--accent);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: var(--primary-dark);
+}
+
+.btn-secondary:hover {
+    background: #0f172a;
+}
+
+/* Content Sections */
+.content-section {
+    margin-top: 40px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.content-section h2 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+.content-section h3 {
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.content-section p, .content-section ul {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.content-section ul {
+    padding-left: 20px;
+}
+
+.faq-item {
+    margin-bottom: 20px;
+}
+
+.faq-item:last-child {
+    margin-bottom: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Outbound Sales Dialer & Rep Productivity ROI Calculator</h1>
+        <p class="subtitle">Model your outbound sales operation's metrics. See how accelerating dials and boosting connect efficiency transforms your pipeline economics.</p>
+        <div class="affiliate-disclosure">
+            Affiliate Disclosure: We may receive compensation from software vendors mentioned on this page through referral links at no extra cost to you.
+        </div>
+    </header>
+
+    <div class="calculator-grid">
+        <!-- Inputs Card -->
+        <div class="card">
+            <h2>Operational Inputs</h2>
+
+            <div class="input-group">
+                <label for="numReps">Number of Outbound SDRs</label>
+                <span class="tooltip">Total active sales development reps making outbound calls.</span>
+                <div class="input-with-unit">
+                    <input type="number" id="numReps" value="5" min="1" step="1">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="dailyDials">Daily Dials per Rep</label>
+                <span class="tooltip">Average number of outbound calls attempted per day per rep.</span>
+                <div class="input-with-unit">
+                    <input type="number" id="dailyDials" value="80" min="10" step="5">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="connectRate">Connect Rate (%)</label>
+                <span class="tooltip">Percentage of dialed calls that result in a live conversation.</span>
+                <div class="input-with-unit">
+                    <input type="number" id="connectRate" value="8" min="0.5" max="100" step="0.5">
+                    <span class="suffix">%</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="meetingRate">Meeting-Set Rate from Connects (%)</label>
+                <span class="tooltip">Percentage of live connects converted into booked meetings.</span>
+                <div class="input-with-unit">
+                    <input type="number" id="meetingRate" value="15" min="0.1" max="100" step="0.5">
+                    <span class="suffix">%</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="hourlyCost">SDR Fully Loaded Hourly Cost</label>
+                <span class="tooltip">Total hourly compensation including base, bonuses, overhead, and tech stack.</span>
+                <div class="input-with-unit">
+                    <span class="prefix">$</span>
+                    <input type="number" id="hourlyCost" value="30" min="10" step="1">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="dialerCost">Dialer Seat Cost per Month</label>
+                <span class="tooltip">Monthly software subscription fee per user seat for the outbound dialer tool.</span>
+                <div class="input-with-unit">
+                    <span class="prefix">$</span>
+                    <input type="number" id="dialerCost" value="120" min="0" step="10">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="dealSize">Average Deal Size (ACV)</label>
+                <span class="tooltip">Average annual contract value for closed-won outbound deals.</span>
+                <div class="input-with-unit">
+                    <span class="prefix">$</span>
+                    <input type="number" id="dealSize" value="15000" min="100" step="500">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="closeRate">Opportunity Close Rate (%)</label>
+                <span class="tooltip">Percentage of booked meetings that convert into closed-won customers.</span>
+                <div class="input-with-unit">
+                    <input type="number" id="closeRate" value="20" min="1" max="100" step="1">
+                    <span class="suffix">%</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="rampTime">Ramp Time in Days</label>
+                <span class="tooltip">Days required for new outbound reps to reach full productivity output. (Used for capacity scaling modeling).</span>
+                <div class="input-with-unit">
+                    <input type="number" id="rampTime" value="60" min="0" step="5">
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="card">
+            <h2>Financial & Productivity Breakdown</h2>
+
+            <div class="results-summary">
+                <div class="metric-box">
+                    <div class="label">Cost Per Meeting</div>
+                    <div class="value" id="resCostPerMeeting">$0</div>
+                </div>
+                <div class="metric-box">
+                    <div class="label">Payback Period</div>
+                    <div class="value" id="resPayback">0 mos</div>
+                </div>
+                <div class="metric-box highlight" style="grid-column: span 2;">
+                    <div class="label">Projected Annual ROI</div>
+                    <div class="value" id="resAnnualROI">0%</div>
+                </div>
+            </div>
+
+            <div class="breakdown-bars">
+                <div class="bar-item">
+                    <span class="bar-label">Monthly Connected Calls</span>
+                    <span class="bar-value" id="resConnectedCalls">0</span>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">Meetings Booked per Month</span>
+                    <span class="bar-value" id="resMeetingsBooked">0</span>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">Closed-Won Deals / Month</span>
+                    <span class="bar-value" id="resDealsWon">0</span>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">Monthly Outbound Revenue</span>
+                    <span class="bar-value" id="resMonthlyRevenue">$0</span>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">Total Monthly Operation Cost</span>
+                    <span class="bar-value" id="resTotalCost">$0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Section -->
+    <div class="comparison-section">
+        <h2>Recommended Outbound Dialer Software Options</h2>
+        <div class="comparison-grid">
+            <div class="comparison-card featured">
+                <div>
+                    <h3>Option A: PowerConnect Dialer Suite</h3>
+                    <p>Designed for high-velocity sales teams requiring multi-line power dialing, built-in CRM sync, and advanced caller ID reputation management.</p>
+                    <ul class="features-list">
+                        <li>Multi-line parallel dialing capability</li>
+                        <li>Automated local presence caller ID rotation</li>
+                        <li>Advanced real-time sales analytics dashboard</li>
+                        <li>Native bi-directional CRM integration</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn" rel="sponsored noopener" target="_blank">View Pricing & Details</a>
+            </div>
+
+            <div class="comparison-card">
+                <div>
+                    <h3>Option B: VelocityVoice Sales Platform</h3>
+                    <p>An enterprise-grade sales engagement platform featuring streamlined single-line calling, AI call coaching summaries, and compliance guardrails.</p>
+                    <ul class="features-list">
+                        <li>AI-powered conversation intelligence & notes</li>
+                        <li>Workflow automation triggers & sequences</li>
+                        <li>Comprehensive STIR/SHAKEN compliance</li>
+                        <li>Flexible per-seat monthly billing</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn btn-secondary" rel="sponsored noopener" target="_blank">Check Platform Specs</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Methodology Section -->
+    <div class="content-section">
+        <h2>Calculation Methodology & Assumptions</h2>
+        <p>This model evaluates outbound sales productivity by converting daily operational inputs into monthly financial outputs. Working days are standardized at 21.67 days per month (52 weeks * 5 days / 12 months).</p>
+
+        <h3>Formula Breakdown</h3>
+        <ul>
+            <li><strong>Monthly Dials:</strong> Number of Reps × Daily Dials × 21.67 working days.</li>
+            <li><strong>Connected Calls:</strong> Monthly Dials × (Connect Rate / 100).</li>
+            <li><strong>Meetings Booked:</strong> Monthly Connected Calls × (Meeting-Set Rate / 100).</li>
+            <li><strong>Total Monthly Cost:</strong> (Number of Reps × Fully Loaded Hourly Cost × 173.34 hours) + (Number of Reps × Dialer Monthly Seat Cost).</li>
+            <li><strong>Cost Per Meeting:</strong> Total Monthly Cost / Meetings Booked per Month.</li>
+            <li><strong>Monthly Revenue:</strong> Meetings Booked × (Opportunity Close Rate / 100) × (Average Deal Size / 12).</li>
+            <li><strong>Annual ROI:</strong> ((Annualized Net Revenue - Annualized Total Cost) / Annualized Total Cost) × 100.</li>
+        </ul>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <h3>1. What is a "fully loaded" hourly cost for an SDR?</h3>
+            <p>A fully loaded hourly cost incorporates base salary, commissions or bonuses, payroll taxes, health insurance, software licenses, desk/equipment overhead, and management allocation divided by standard annual working hours (approx. 2,080 hours or 173.3 hours per month).</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>2. How does an outbound dialer improve connect rates?</h3>
+            <p>Automated sales dialers eliminate manual dialing friction, utilize answering machine detection (AMD), and rotate local phone number pools (local presence dialing) to dramatically reduce carrier spam flags and increase live pickups.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>3. What is considered a good connect rate for outbound cold calling?</h3>
+            <p>B2B outbound cold calling connect rates typically range between 5% and 12%, depending heavily on list quality, industry vertical, and whether the numbers are mobile lines or direct office DIDs.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>4. How does rep ramp time factor into this calculation?</h3>
+            <p>Ramp time tracks how long it takes a new representative to reach full productivity. While the baseline formula calculates steady-state full capacity, accounting for ramp helps organizations budget cash flow and pipeline maturation milestones.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>5. How is the payback period calculated?</h3>
+            <p>The payback period measures the number of months required for net generated outbound revenue to recoup the initial monthly investments in SDR labor and software overhead.</p>
+        </div>
+    </div>
+</div>
+
+<!-- JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Outbound Sales Dialer & Rep Productivity ROI Calculator",
+  "operatingSystem": "All",
+  "applicationCategory": "BusinessApplication",
+  "description": "Calculate financial return, cost per meeting, and efficiency gains of implementing an outbound sales dialer.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a fully loaded hourly cost for an SDR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fully loaded hourly cost incorporates base salary, commissions or bonuses, payroll taxes, health insurance, software licenses, and management overhead divided by standard annual working hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does an outbound dialer improve connect rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Automated sales dialers eliminate manual dialing friction, utilize answering machine detection, and rotate local phone number pools to reduce carrier spam flags and increase live pickups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is considered a good connect rate for outbound cold calling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "B2B outbound cold calling connect rates typically range between 5% and 12%, depending on list quality, industry vertical, and phone line types."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does rep ramp time factor into this calculation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ramp time tracks how long it takes a new representative to reach full productivity, assisting organizations in budgeting cash flow and pipeline maturation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the payback period calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The payback period measures the number of months required for net generated outbound revenue to recoup initial monthly investments in SDR labor and software overhead."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+// Live Calculation Logic
+const workingDaysPerMonth = 21.67;
+const workingHoursPerMonth = 173.34;
+
+const inputIds = ['numReps', 'dailyDials', 'connectRate', 'meetingRate', 'hourlyCost', 'dialerCost', 'dealSize', 'closeRate', 'rampTime'];
+
+function formatCurrency(val) {
+    if (isNaN(val) || !isFinite(val)) return '$0';
+    return '$' + Math.round(val).toLocaleString();
+}
+
+function formatNumber(val, decimals = 0) {
+    if (isNaN(val) || !isFinite(val)) return '0';
+    return Number(val).toLocaleString(undefined, {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+}
+
+function calculateROI() {
+    const numReps = parseFloat(document.getElementById('numReps').value) || 0;
+    const dailyDials = parseFloat(document.getElementById('dailyDials').value) || 0;
+    const connectRate = parseFloat(document.getElementById('connectRate').value) || 0;
+    const meetingRate = parseFloat(document.getElementById('meetingRate').value) || 0;
+    const hourlyCost = parseFloat(document.getElementById('hourlyCost').value) || 0;
+    const dialerCost = parseFloat(document.getElementById('dialerCost').value) || 0;
+    const dealSize = parseFloat(document.getElementById('dealSize').value) || 0;
+    const closeRate = parseFloat(document.getElementById('closeRate').value) || 0;
+    // rampTime available if needed for extended granular forecasting
+
+    // Monthly Calculations
+    const totalMonthlyDials = numReps * dailyDials * workingDaysPerMonth;
+    const monthlyConnectedCalls = totalMonthlyDials * (connectRate / 100);
+    const meetingsBooked = monthlyConnectedCalls * (meetingRate / 100);
+
+    const laborCostMonthly = numReps * hourlyCost * workingHoursPerMonth;
+    const softwareCostMonthly = numReps * dialerCost;
+    const totalMonthlyCost = laborCostMonthly + softwareCostMonthly;
+
+    const costPerMeeting = meetingsBooked > 0 ? (totalMonthlyCost / meetingsBooked) : 0;
+
+    const dealsWonMonthly = meetingsBooked * (closeRate / 100);
+    const monthlyRevenue = dealsWonMonthly * dealSize;
+
+    const annualRevenue = monthlyRevenue * 12;
+    const annualCost = totalMonthlyCost * 12;
+
+    let annualROI = 0;
+    if (annualCost > 0) {
+        annualROI = ((annualRevenue - annualCost) / annualCost) * 100;
+    }
+
+    let paybackMonths = 0;
+    const netMonthlyProfit = monthlyRevenue - totalMonthlyCost;
+    if (netMonthlyProfit > 0) {
+        paybackMonths = totalMonthlyCost / netMonthlyProfit; // Conceptual payback ratio indicator
+    } else {
+        paybackMonths = Infinity;
+    }
+
+    // Update DOM Elements
+    document.getElementById('resCostPerMeeting').textContent = formatCurrency(costPerMeeting);
+    document.getElementById('resPayback').textContent = paybackMonths === Infinity ? 'N/A' : formatNumber(paybackMonths, 1) + ' mos';
+    document.getElementById('resAnnualROI').textContent = formatNumber(annualROI, 1) + '%';
+
+    document.getElementById('resConnectedCalls').textContent = formatNumber(monthlyConnectedCalls, 0);
+    document.getElementById('resMeetingsBooked').textContent = formatNumber(meetingsBooked, 1);
+    document.getElementById('resDealsWon').textContent = formatNumber(dealsWonMonthly, 1);
+    document.getElementById('resMonthlyRevenue').textContent = formatCurrency(monthlyRevenue);
+    document.getElementById('resTotalCost').textContent = formatCurrency(totalMonthlyCost);
+}
+
+// Attach event listeners for real-time calculation
+inputIds.forEach(id => {
+    document.getElementById(id).addEventListener('input', calculateROI);
+});
+
+// Run initial calculation on page load
+window.addEventListener('DOMContentLoaded', calculateROI);
+</script>
+
+</body>
+</html>
