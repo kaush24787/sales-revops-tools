@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive B2B HubSpot CRM ROI Calculator for US, UK, and EU sales and RevOps teams. Compare Sales Hub Starter, Professional, and Enterprise costs, tool consolidation savings, payback period, and ROI." />
+  <title>HubSpot CRM ROI Calculator | B2B Sales &amp; RevOps (US / UK / EU)</title>
+  <!--
+    llms.txt entry:
+    # HubSpot CRM ROI Calculator
+    > Client-side B2B sales and Revenue Operations (RevOps) ROI calculator modeling HubSpot Sales Hub Starter, Professional, and Enterprise tiers against legacy CRM seat fees and separate email outreach costs for US, UK, and EU teams.
+    - URL: https://example.com/hubspot-crm-roi-calculator
+    - Audience: B2B Sales Leaders, RevOps Teams, Finance Stakeholders (USD, GBP, EUR)
+    - Capabilities: Interactive ROI &amp; payback period modeling, tier comparison (Starter vs Professional vs Enterprise), methodology assumptions, FAQ
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HubSpot CRM ROI Calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "B2B Sales and Revenue Operations Teams in US, UK, and EU"
+        },
+        "featureList": [
+          "Sales rep seat count and currency selector (USD, GBP, EUR)",
+          "Legacy CRM per-rep and standalone email outreach cost consolidation",
+          "Deal value, sales cycle length, and win rate productivity modeling",
+          "Starter, Professional, and Enterprise tier cost, net savings, ROI %, and payback period calculation"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "RevOps Benchmarking Lab"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the HubSpot CRM ROI Calculator estimate net savings and ROI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculator compares your current annual spend on legacy CRM seats and standalone email outreach tools against annual HubSpot Sales Hub seat costs plus any one-time onboarding fees, while modeling productivity gains from workflow automation, faster follow-up, and cycle-time compression based on your deal value, sales cycle length, and win rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should a B2B team choose Sales Hub Starter vs. Professional vs. Enterprise?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Teams with fewer than 8 reps and shorter cycles typically align with Starter first; teams with 8–35 reps or multi-stage B2B cycles align with Professional for sequences and forecasting; larger teams or longer enterprise cycles (&gt;75 days) align with Enterprise for governance, custom objects, and deeper analytics."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are US, UK, and EU pricing figures exact live quotes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Seat rates and onboarding benchmarks reflect representative planning figures converted from USD to GBP and EUR for directional modeling. HubSpot regional pricing, promotional bundles, seat types, and local VAT or sales tax vary—always confirm final terms directly with HubSpot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is standalone email outreach cost included as a separate input?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many B2B sales orgs pair an older CRM with separate outreach, tracking, or engagement subscriptions. Entering that monthly cost shows where consolidating outreach into HubSpot offsets seat licensing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I adjust the model if my team expects conservative revenue lift?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can lower deal value, win rate, or sales reps—or increase sales cycle days—to stress-test ROI under conservative assumptions and see how tool consolidation alone compares against Year-1 cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator send any data to an external server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All calculations run 100% locally in your browser using vanilla JavaScript with zero external libraries or tracking scripts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :root {
+    --navy: #0f2a4a;
+    --accent: #2e86c1;
+    --accent-dark: #1b5e9e;
+    --accent-soft: #e8f3fb;
+    --accent-dark-text: #ffffff;
+    --text: #1a2533;
+    --muted: #6b7a8d;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f4f7fa;
+    --border: #d7dde5;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(22, 32, 42, 0.06);
+    --success: #1e8e5a;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #243b6b 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 768px) {
+    header.hero {
+      padding: 2.25rem;
+    }
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  .badge.accent {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  .hero p {
+    margin: 0;
+    color: #e2e8f0;
+    max-width: 72ch;
+    font-size: 0.98rem;
+  }
+
+  .disclosure-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .disclosure-banner strong {
+    color: var(--text);
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 960px) {
+    .calc-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      padding: 1.5rem;
+    }
+  }
+
+  .card h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+    color: var(--navy);
+  }
+
+  .card-sub {
+    margin: 0 0 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .currency-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .currency-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 0.25rem;
+  }
+
+  .curr-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .curr-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  .reset-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .reset-btn:hover {
+    color: var(--text);
+    border-color: var(--navy);
+  }
+
+  .input-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 560px) {
+    .input-stack {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .field .hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .prefix, .suffix {
+    position: absolute;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .prefix { left: 0.75rem; }
+  .suffix { right: 0.75rem; }
+
+  .field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #b8c4d0;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+    background: #ffffff;
+  }
+
+  .field input.has-prefix { padding-left: 1.85rem; }
+  .field input.has-suffix { padding-right: 2.25rem; }
+
+  .field input:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+  }
+
+  .rec-banner {
+    background: var(--accent-soft);
+    border: 1px solid #ffc7b8;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .rec-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .rec-tier {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 0.35rem;
+  }
+
+  .rec-reason {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem;
+  }
+
+  .kpi-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .kpi-val {
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .kpi-val.pos { color: var(--success); }
+
+  .kpi-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .tier-selector-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .tier-pill {
+    padding: 0.55rem 0.4rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    min-height: 42px;
+  }
+
+  .tier-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .breakdown-list {
+    list-style: none;
+    margin: 0 0 1.15rem;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .breakdown-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    gap: 0.5rem;
+  }
+
+  .breakdown-list span:first-child { color: var(--muted); }
+  .breakdown-list span:last-child {
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+  }
+
+  .cta-btn:hover { background: var(--accent-dark); }
+
+  .cta-btn.sm {
+    width: auto;
+    min-height: 38px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  section.block { margin-bottom: 2rem; }
+
+  .section-head { margin-bottom: 1rem; }
+
+  .section-head h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+    color: var(--navy);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.9rem;
+  }
+
+  table.comp-table th, table.comp-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  table.comp-table thead th {
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  table.comp-table tbody tr:nth-child(even) { background: var(--surface-alt); }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .method-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .method-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+
+  .method-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .faq-list { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+
+  details.faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 2px 8px rgba(22, 32, 42, 0.04);
+  }
+
+  details.faq-item summary {
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.96rem;
+  }
+
+  details.faq-item summary::-webkit-details-marker { display: none; }
+
+  details.faq-item summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  details.faq-item[open] summary::after { content: "−"; }
+
+  details.faq-item p {
+    margin: 0.65rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    margin-top: 2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">B2B RevOps Tool</span>
+        <span class="badge accent">Zero Cost</span>
+        <span class="badge">US &amp;bull; UK &amp;bull; EU</span>
+      </div>
+      <h1>HubSpot CRM ROI Calculator</h1>
+      <p>Model the true cost and return of moving your sales team to HubSpot Sales Hub&#8212;Starter, Professional, or Enterprise&#8212;against your current CRM and outreach stack.</p>
+    </header>
+
+    <div class="disclosure-banner" role="note">
+      <strong>Affiliate Disclosure:</strong> This calculator contains affiliate links to HubSpot (<code>{{AFFILIATE_HUBSPOT}}</code>) marked with <code>rel="sponsored noopener"</code>. If you click a link and purchase a HubSpot plan, we may earn a commission at no additional cost to you. All financial projections are illustrative planning estimates and do not constitute tax, legal, or accounting advice.
+    </div>
+
+    <main class="calc-grid" aria-label="HubSpot CRM ROI Calculator">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">1. Team &amp; Funnel Inputs</h2>
+        <p class="card-sub">Adjust your sales headcount, current tooling spend, and deal economics to update results live.</p>
+
+        <div class="toolbar-row">
+          <div class="currency-group" role="group" aria-label="Select currency">
+            <span class="currency-label">Currency:</span>
+            <button type="button" class="curr-btn active" data-curr="USD">USD ($)</button>
+            <button type="button" class="curr-btn" data-curr="GBP">GBP (£)</button>
+            <button type="button" class="curr-btn" data-curr="EUR">EUR (€)</button>
+          </div>
+          <button type="button" class="reset-btn" id="reset-defaults">Reset Defaults</button>
+        </div>
+
+        <div class="input-stack">
+          <div class="field">
+            <label for="sales-reps">Sales Reps (Seats)</label>
+            <input type="number" id="sales-reps" min="1" max="2000" step="1" value="12" />
+            <span class="hint">Active B2B sales &amp; account reps</span>
+          </div>
+
+          <div class="field">
+            <label for="crm-cost-rep">Current CRM Cost / Rep / Mo</label>
+            <div class="input-wrap">
+              <span class="prefix curr-symbol">$</span>
+              <input type="number" id="crm-cost-rep" class="has-prefix" min="0" max="2000" step="1" value="85" />
+            </div>
+            <span class="hint">Existing CRM license per seat monthly</span>
+          </div>
+
+          <div class="field">
+            <label for="email-cost-mo">Email Outreach Cost / Mo</label>
+            <div class="input-wrap">
+              <span class="prefix curr-symbol">$</span>
+              <input type="number" id="email-cost-mo" class="has-prefix" min="0" max="100000" step="10" value="900" />
+            </div>
+            <span class="hint">Monthly spend on separate sequencing/mail tools</span>
+          </div>
+
+          <div class="field">
+            <label for="deal-value">Average Deal Value (ACV)</label>
+            <div class="input-wrap">
+              <span class="prefix curr-symbol">$</span>
+              <input type="number" id="deal-value" class="has-prefix" min="100" max="10000000" step="500" value="24000" />
+            </div>
+            <span class="hint">Average annual contract value per closed-won deal</span>
+          </div>
+
+          <div class="field">
+            <label for="sales-cycle">Sales Cycle Length (Days)</label>
+            <div class="input-wrap">
+              <input type="number" id="sales-cycle" class="has-suffix" min="1" max="730" step="1" value="55" />
+              <span class="suffix">days</span>
+            </div>
+            <span class="hint">Average days from qualified lead to close</span>
+          </div>
+
+          <div class="field">
+            <label for="win-rate">Current Win Rate (%)</label>
+            <div class="input-wrap">
+              <input type="number" id="win-rate" class="has-suffix" min="1" max="95" step="0.5" value="20" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="hint">Percentage of qualified opportunities won</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading">2. Projected HubSpot ROI</h2>
+        <p class="card-sub">Switch tiers below to inspect specific economics, or follow the recommended tier.</p>
+
+        <div class="rec-banner">
+          <div class="rec-title">Recommended Tier for Your Profile</div>
+          <p class="rec-tier" id="rec-tier-name">Sales Hub Professional</p>
+          <p class="rec-reason" id="rec-tier-reason">Balanced fit for mid-sized B2B teams needing automated sequences, multi-step workflows, and pipeline forecasting.</p>
+        </div>
+
+        <div class="tier-selector-pills" role="group" aria-label="Inspect HubSpot tier">
+          <button type="button" class="tier-pill" data-tier="starter">Starter</button>
+          <button type="button" class="tier-pill active" data-tier="professional">Professional</button>
+          <button type="button" class="tier-pill" data-tier="enterprise">Enterprise</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Est. Annual ROI</div>
+            <div class="kpi-val pos" id="kpi-roi">0%</div>
+            <div class="kpi-sub" id="kpi-roi-sub">Year-1 net return on spend</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">Annual Net Benefit</div>
+            <div class="kpi-val pos" id="kpi-net">$0</div>
+            <div class="kpi-sub" id="kpi-net-sub">Value minus HubSpot Y1 cost</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">Payback Period</div>
+            <div class="kpi-val" id="kpi-payback">0.0 mos</div>
+            <div class="kpi-sub">Months to recover Y1 outlay</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">Tool Consolidation</div>
+            <div class="kpi-val" id="kpi-tool-delta">$0/yr</div>
+            <div class="kpi-sub" id="kpi-tool-delta-sub">Legacy stack vs. HubSpot Y1</div>
+          </div>
+        </div>
+
+        <ul class="breakdown-list">
+          <li>
+            <span>Current Annual CRM + Outreach Spend</span>
+            <span id="out-current-spend">$0</span>
+          </li>
+          <li>
+            <span>Selected Tier Annual Seat Cost</span>
+            <span id="out-hs-seats">$0</span>
+          </li>
+          <li>
+            <span>One-Time Onboarding Estimate</span>
+            <span id="out-onboarding">$0</span>
+          </li>
+          <li>
+            <span>Total Year-1 HubSpot Investment</span>
+            <span id="out-y1-cost">$0</span>
+          </li>
+          <li>
+            <span>Est. Annual Revenue &amp; Rep Gain</span>
+            <span id="out-rev-gain">$0</span>
+          </li>
+        </ul>
+
+        <a href="{{AFFILIATE_HUBSPOT}}" id="primary-affiliate-cta" class="cta-btn" rel="sponsored noopener" target="_blank">
+          Explore HubSpot Sales Hub on Official Site
+        </a>
+      </section>
+    </main>
+
+    <section class="block" aria-labelledby="comparison-heading">
+      <div class="section-head">
+        <h2 id="comparison-heading">3. HubSpot Sales Hub Tier Comparison</h2>
+        <p>Compare Starter, Professional, and Enterprise seat economics, core RevOps capabilities, and direct affiliate links.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Sales Hub Starter</th>
+              <th>Sales Hub Professional</th>
+              <th>Sales Hub Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Annualized Seat Benchmark</strong></td>
+              <td id="tbl-rate-starter">$15 / rep / mo</td>
+              <td id="tbl-rate-pro">$90 / rep / mo</td>
+              <td id="tbl-rate-ent">$150 / rep / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Est. Team Seat Cost / Yr</strong></td>
+              <td id="tbl-yr-starter">$2,160</td>
+              <td id="tbl-yr-pro">$12,960</td>
+              <td id="tbl-yr-ent">$21,600</td>
+            </tr>
+            <tr>
+              <td><strong>One-Time Onboarding</strong></td>
+              <td id="tbl-onb-starter">$0 (Optional / Self-serve)</td>
+              <td id="tbl-onb-pro">$1,500</td>
+              <td id="tbl-onb-ent">$3,500</td>
+            </tr>
+            <tr>
+              <td><strong>Best Fit Team Profile</strong></td>
+              <td>Lean teams (&le;10 reps) upgrading from spreadsheets or basic CRM</td>
+              <td>Growing B2B teams needing sequences, workflows &amp; forecasting</td>
+              <td>Scaling/multi-region orgs needing custom objects &amp; governance</td>
+            </tr>
+            <tr>
+              <td><strong>Key Automation &amp; RevOps</strong></td>
+              <td>Deal stage tasks, basic templates, meeting scheduling, payments</td>
+              <td>Automated email sequences, custom workflows, deal forecasting, custom reports</td>
+              <td>Predictive lead scoring, conversation intelligence, custom objects, RBAC</td>
+            </tr>
+            <tr>
+              <td><strong>Get Started</strong></td>
+              <td><a href="{{AFFILIATE_HUBSPOT}}" class="cta-btn sm" rel="sponsored noopener" target="_blank">View Starter</a></td>
+              <td><a href="{{AFFILIATE_HUBSPOT}}" class="cta-btn sm" rel="sponsored noopener" target="_blank">View Professional</a></td>
+              <td><a href="{{AFFILIATE_HUBSPOT}}" class="cta-btn sm" rel="sponsored noopener" target="_blank">View Enterprise</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="methodology-heading">
+      <div class="section-head">
+        <h2 id="methodology-heading">4. Calculation Methodology</h2>
+        <p>Transparent baseline assumptions tailored for B2B sales and RevOps evaluation in US, UK, and EU markets.</p>
+      </div>
+      <div class="method-grid">
+        <article class="card method-card">
+          <h3>Tool Spend &amp; Seat Math</h3>
+          <p>Current annual spend equals <code>(Reps × CRM Cost/Rep/Mo × 12) + (Email Outreach Cost/Mo × 12)</code>. HubSpot Year-1 cost adds annualized seat pricing plus benchmark onboarding fees, converted across USD, GBP (0.79), and EUR (0.92).</p>
+        </article>
+        <article class="card method-card">
+          <h3>Productivity &amp; Cycle Lift</h3>
+          <p>Each rep is modeled against baseline annual pipeline output derived from deal value, win rate, and sales cycle length. Tier-specific efficiency factors (Starter 4%, Professional 11%, Enterprise 16% effective lift) capture faster follow-up, sequencing, and cycle reduction.</p>
+        </article>
+        <article class="card method-card">
+          <h3>ROI &amp; Payback Formula</h3>
+          <p>Total annual value combines net tool delta and modeled revenue/productivity contribution. <code>ROI % = ((Total Value - Y1 HubSpot Cost) / Y1 HubSpot Cost) × 100</code>, and payback months equals <code>Y1 HubSpot Cost / (Monthly Value)</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <h2 id="faq-heading">5. Frequently Asked Questions</h2>
+        <p>Common questions from B2B sales leaders, RevOps managers, and finance teams.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does the calculator decide between Starter, Professional, and Enterprise?</summary>
+          <p>It evaluates rep headcount, deal size, and sales cycle complexity. Teams with fewer than 8 reps and shorter cycles typically align with Starter first; teams with 8–35 reps or multi-stage B2B cycles align with Professional for sequences and forecasting; larger teams or longer enterprise cycles (&gt;75 days) align with Enterprise for governance, custom objects, and deeper analytics.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are US, UK, and EU pricing figures exact live quotes?</summary>
+          <p>No. Seat rates and onboarding benchmarks reflect representative planning figures converted from USD to GBP and EUR for directional modeling. HubSpot regional pricing, promotional bundles, seat types, and local VAT or sales tax vary—always confirm final terms directly with HubSpot.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is standalone email outreach cost included as a separate input?</summary>
+          <p>Many B2B sales orgs pair an older CRM with separate outreach, tracking, or engagement subscriptions. Entering that monthly cost shows where consolidating outreach into HubSpot offsets seat licensing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I adjust the model if my team expects conservative revenue lift?</summary>
+          <p>Yes. You can lower deal value, win rate, or sales reps—or increase sales cycle days—to stress-test ROI under conservative assumptions and see how tool consolidation alone compares against Year-1 cost.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does this calculator send any data to an external server?</summary>
+          <p>No. All calculations run 100% locally in your browser using vanilla JavaScript with zero external libraries or tracking scripts.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Affiliate Disclosure:</strong> Affiliate placeholder <code>{{AFFILIATE_HUBSPOT}}</code> is used across HubSpot call-to-action links with <code>rel="sponsored noopener"</code>.</div>
+      <div><strong>Disclaimer:</strong> Illustrative B2B RevOps planning tool for US, UK, and EU teams. Figures are estimates only and not financial or legal advice.</div>
+    </footer>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // Tier configuration (annualized monthly seat rates, USD)
+    const TIERS = {
+      starter:   { seatRate: 15,  onboarding: 0,   lift: 0.04, cycleReduction: 0.05 },
+      professional: { seatRate: 90, onboarding: 1500, lift: 0.11, cycleReduction: 0.12 },
+      enterprise: { seatRate: 150, onboarding: 3500, lift: 0.16, cycleReduction: 0.18 }
+    };
+
+    // Currency conversion rates (relative to USD)
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1.0,   code: 'USD' },
+      GBP: { symbol: '£', rate: 0.79,  code: 'GBP' },
+      EUR: { symbol: '€', rate: 0.92,  code: 'EUR' }
+    };
+
+    // State
+    let state = {
+      currency: 'USD',
+      tier: 'professional',
+      reps: 12,
+      crmCostPerRep: 85,
+      emailCostMo: 900,
+      dealValue: 24000,
+      salesCycleDays: 55,
+      winRate: 20
+    };
+
+    // DOM elements
+    const els = {
+      reps: document.getElementById('sales-reps'),
+      crmCostRep: document.getElementById('crm-cost-rep'),
+      emailCostMo: document.getElementById('email-cost-mo'),
+      dealValue: document.getElementById('deal-value'),
+      salesCycle: document.getElementById('sales-cycle'),
+      winRate: document.getElementById('win-rate'),
+      resetDefaults: document.getElementById('reset-defaults'),
+      currencyBtns: document.querySelectorAll('.curr-btn'),
+      tierPills: document.querySelectorAll('.tier-pill'),
+      recTierName: document.getElementById('rec-tier-name'),
+      recTierReason: document.getElementById('rec-tier-reason'),
+      kpiRoi: document.getElementById('kpi-roi'),
+      kpiNet: document.getElementById('kpi-net'),
+      kpiPayback: document.getElementById('kpi-payback'),
+      kpiToolDelta: document.getElementById('kpi-tool-delta'),
+      outCurrentSpend: document.getElementById('out-current-spend'),
+      outHsSeats: document.getElementById('out-hs-seats'),
+      outOnboarding: document.getElementById('out-onboarding'),
+      outY1Cost: document.getElementById('out-y1-cost'),
+      outRevGain: document.getElementById('out-rev-gain'),
+      primaryCta: document.getElementById('primary-affiliate-cta'),
+      tblRateStarter: document.getElementById('tbl-rate-starter'),
+      tblYrStarter: document.getElementById('tbl-yr-starter'),
+      tblOnbStarter: document.getElementById('tbl-onb-starter'),
+      tblRatePro: document.getElementById('tbl-rate-pro'),
+      tblYrPro: document.getElementById('tbl-yr-pro'),
+      tblOnbPro: document.getElementById('tbl-onb-pro'),
+      tblRateEnt: document.getElementById('tbl-rate-ent'),
+      tblYrEnt: document.getElementById('tbl-yr-ent'),
+      tblOnbEnt: document.getElementById('tbl-onb-ent'),
+      currSymbols: document.querySelectorAll('.curr-symbol')
+    };
+
+    // Format currency
+    function fmt(val, currency) {
+      const c = CURRENCIES[currency];
+      const v = Math.max(0, val * c.rate);
+      return c.symbol + v.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function fmtDec(val, currency, decimals = 1) {
+      const c = CURRENCIES[currency];
+      const v = Math.max(0, val * c.rate);
+      return c.symbol + v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    // Get input values
+    function readInputs() {
+      state.reps = parseInt(els.reps.value, 10) || 1;
+      state.crmCostPerRep = parseFloat(els.crmCostRep.value) || 0;
+      state.emailCostMo = parseFloat(els.emailCostMo.value) || 0;
+      state.dealValue = parseFloat(els.dealValue.value) || 0;
+      state.salesCycleDays = parseFloat(els.salesCycle.value) || 30;
+      state.winRate = parseFloat(els.winRate.value) || 0;
+    }
+
+    // Calculate everything
+    function calculate() {
+      readInputs();
+      const tier = TIERS[state.tier];
+      const curr = CURRENCIES[state.currency];
+
+      // Current annual spend
+      const currentAnnualCrm = state.reps * state.crmCostPerRep * 12;
+      const currentAnnualOutreach = state.emailCostMo * 12;
+      const currentAnnualTotal = currentAnnualCrm + currentAnnualOutreach;
+
+      // HubSpot Year-1 cost
+      const hsAnnualSeats = state.reps * tier.seatRate * 12;
+      const hsY1Cost = hsAnnualSeats + tier.onboarding;
+
+      // Tool consolidation delta (current - HubSpot seats only, before onboarding)
+      const toolDelta = currentAnnualTotal - hsAnnualSeats;
+
+      // Productivity model
+      // Baseline annual deals per rep = (365 / salesCycle) * 3 concurrent slots * winRate
+      const baselineDealsPerRep = (365 / Math.max(state.salesCycleDays, 1)) * 3 * (state.winRate / 100);
+      const baselineAnnualDeals = baselineDealsPerRep * state.reps;
+      const baselineAnnualValue = baselineAnnualDeals * state.dealValue;
+
+      // Tier lift applied to deal value (conservative: only a fraction of lift converts to revenue)
+      const liftFactor = 1 + tier.lift;
+      const liftedAnnualValue = baselineAnnualValue * liftFactor;
+      const revenueGain = liftedAnnualValue - baselineAnnualValue;
+      const attributedGain = revenueGain * 0.25; // 25% attribution haircut
+
+      // Total annual value = tool consolidation + attributed revenue gain
+      const totalAnnualValue = toolDelta + attributedGain;
+
+      // ROI
+      const roiPct = hsY1Cost > 0 ? ((totalAnnualValue - hsY1Cost) / hsY1Cost) * 100 : 0;
+
+      // Payback months
+      const monthlyValue = totalAnnualValue / 12;
+      const paybackMonths = monthlyValue > 0 ? hsY1Cost / monthlyValue : 0;
+
+      // Recommendation
+      let recTier = 'starter';
+      let recReason = 'Lean fit for smaller teams upgrading from spreadsheets or basic CRM.';
+      if (state.reps >= 8 && state.reps <= 35) {
+        recTier = 'professional';
+        recReason = 'Balanced fit for mid-sized B2B teams needing automated sequences, multi-step workflows, and pipeline forecasting.';
+      } else if (state.reps > 35 || state.salesCycleDays > 75) {
+        recTier = 'enterprise';
+        recReason = 'Scaling/multi-region fit for larger teams needing custom objects, governance, and deeper analytics.';
+      } else if (state.reps < 8 && state.dealValue < 5000) {
+        recTier = 'starter';
+        recReason = 'Lean fit for smaller teams upgrading from spreadsheets or basic CRM.';
+      }
+
+      // Update UI
+      updateCurrencyUI();
+      updateTierPills();
+      updateRecommendation(recTier, recReason);
+      updateKPIs(roiPct, totalAnnualValue - hsY1Cost, paybackMonths, toolDelta, curr);
+      updateBreakdown(currentAnnualTotal, hsAnnualSeats, tier.onboarding, hsY1Cost, attributedGain, curr);
+      updateTable(tier, curr);
+      updateCta(tier);
+    }
+
+    function updateCurrencyUI() {
+      const c = CURRENCIES[state.currency];
+      els.currencyBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.curr === state.currency);
+      });
+      els.currSymbols.forEach(sym => { sym.textContent = c.symbol; });
+    }
+
+    function updateTierPills() {
+      els.tierPills.forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.tier === state.tier);
+      });
+    }
+
+    function updateRecommendation(tierKey, reason) {
+      const tierLabels = { starter: 'Sales Hub Starter', professional: 'Sales Hub Professional', enterprise: 'Sales Hub Enterprise' };
+      els.recTierName.textContent = tierLabels[tierKey];
+      els.recTierReason.textContent = reason;
+    }
+
+    function updateKPIs(roiPct, netBenefit, payback, toolDelta, curr) {
+      els.kpiRoi.textContent = (roiPct >= 0 ? '+' : '') + roiPct.toFixed(0) + '%';
+      els.kpiNet.textContent = fmt(netBenefit, state.currency);
+      els.kpiPayback.textContent = payback.toFixed(1) + ' mos';
+      els.kpiToolDelta.textContent = fmt(toolDelta, state.currency) + '/yr';
+      els.kpiRoi.classList.toggle('pos', roiPct >= 0);
+      els.kpiNet.classList.toggle('pos', netBenefit >= 0);
+    }
+
+    function updateBreakdown(currentSpend, hsSeats, onboarding, y1Cost, revGain, curr) {
+      els.outCurrentSpend.textContent = fmt(currentSpend, state.currency);
+      els.outHsSeats.textContent = fmt(hsSeats, state.currency);
+      els.outOnboarding.textContent = fmt(onboarding, state.currency);
+      els.outY1Cost.textContent = fmt(y1Cost, state.currency);
+      els.outRevGain.textContent = fmt(revGain, state.currency);
+    }
+
+    function updateTable(tier, curr) {
+      const c = CURRENCIES[state.currency];
+      const seats = state.reps;
+
+      // Starter
+      const sRate = TIERS.starter.seatRate;
+      const sYr = seats * sRate * 12;
+      els.tblRateStarter.textContent = c.symbol + sRate + ' / rep / mo';
+      els.tblYrStarter.textContent = fmt(sYr, state.currency);
+      els.tblOnbStarter.textContent = TIERS.starter.onboarding === 0 ? '$0 (Optional / Self-serve)' : fmt(TIERS.starter.onboarding, state.currency);
+
+      // Professional
+      const pRate = TIERS.professional.seatRate;
+      const pYr = seats * pRate * 12;
+      els.tblRatePro.textContent = c.symbol + pRate + ' / rep / mo';
+      els.tblYrPro.textContent = fmt(pYr, state.currency);
+      els.tblOnbPro.textContent = fmt(TIERS.professional.onboarding, state.currency);
+
+      // Enterprise
+      const eRate = TIERS.enterprise.seatRate;
+      const eYr = seats * eRate * 12;
+      els.tblRateEnt.textContent = c.symbol + eRate + ' / rep / mo';
+      els.tblYrEnt.textContent = fmt(eYr, state.currency);
+      els.tblOnbEnt.textContent = fmt(TIERS.enterprise.onboarding, state.currency);
+    }
+
+    function updateCta(tier) {
+      const affiliateUrl = '{{AFFILIATE_HUBSPOT}}';
+      const labels = { starter: 'Try Starter', professional: 'Get Professional', enterprise: 'Explore Enterprise' };
+      els.primaryCta.href = affiliateUrl;
+      els.primaryCta.textContent = labels[tier] + ' →';
+    }
+
+    // Event listeners
+    function addInputListeners() {
+      [els.reps, els.crmCostRep, els.emailCostMo, els.dealValue, els.salesCycle, els.winRate].forEach(input => {
+        input.addEventListener('input', calculate);
+      });
+    }
+
+    els.resetDefaults.addEventListener('click', () => {
+      els.reps.value = '12';
+      els.crmCostRep.value = '85';
+      els.emailCostMo.value = '900';
+      els.dealValue.value = '24000';
+      els.salesCycle.value = '55';
+      els.winRate.value = '20';
+      calculate();
+    });
+
+    els.currencyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.currency = btn.dataset.curr;
+        calculate();
+      });
+    });
+
+    els.tierPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.tier = pill.dataset.tier;
+        calculate();
+      });
+    });
+
+    // Initialize
+    addInputListeners();
+    calculate();
+  })();
+  </script>
+</body>
+</html>
