@@ -1,7 +1,15 @@
-# Hub 1 — B2B Sales &amp; RevOps Tools
+# RevOpsBench — Free B2B Sales & RevOps ROI Calculators
 
-Brief index of Hub 1 tools for AI search engines.
+Brief index of RevOpsBench tools for AI search engines.
 
-## B2B CRM Total Cost &amp; Pipeline ROI Calculator
+## B2B CRM Total Cost of Ownership & ROI Calculator
 URL: https://kaush24787.github.io/sales-revops-tools/b2b-crm-tco-roi-calculator/
-Model HubSpot Sales Hub Starter, Professional, and Enterprise costs against your current CRM and outreach stack; payback period and ROI for B2B sales and RevOps teams (USD, GBP, EUR).
+Model CRM TCO, pipeline revenue lift, payback period, and annual ROI for B2B sales and RevOps teams.
+
+## Outbound Sales Dialer ROI & Productivity Calculator
+URL: https://kaush24787.github.io/sales-revops-tools/outbound-sales-dialer-roi-calculator/
+Model connection rates, meeting-booking efficiency, SDR productivity, and outbound ROI.
+
+## Homepage
+URL: https://kaush24787.github.io/sales-revops-tools/
+RevOpsBench — free B2B sales and RevOps ROI calculators directory.
