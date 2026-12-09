@@ -1,16 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hub 1 — B2B Sales &amp; RevOps tools from RevOps Benchmarking Lab. Interactive calculators for B2B sales teams." />
-  <title>Hub 1: B2B Sales &amp; RevOps Tools</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevOpsBench — Free B2B Sales & RevOps ROI Calculators</title>
+    <meta name="description" content="Data-driven ROI calculators for B2B sales stacks, CRM total cost of ownership, and outbound sales dialers. Make smarter revenue operations investments.">
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #131c31;
+            --bg-card: #18233f;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #233254;
+            --radius: 12px;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background-color: rgba(10, 15, 29, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo-badge {
+            font-size: 0.7rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            font-weight: 500;
+        }
+
+        .hero {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 5rem 1.5rem 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            font-weight: 600;
+            padding: 0.85rem 1.75rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .tools-section {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .tool-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            width: fit-content;
+            font-weight: 600;
+        }
+
+        .tool-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .tool-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        .tool-link:hover {
+            text-decoration: underline;
+        }
+
+        .about-section {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 5rem 1.5rem;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-container h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-container p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+            text-align: left;
+        }
+
+        footer {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+        }
+
+        .affiliate-disclosure {
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        .affiliate-disclosure a {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 360px) {
+            .hero {
+                padding: 3rem 1rem 2rem 1rem;
+            }
+            .tools-section {
+                padding: 1rem 1rem 3rem 1rem;
+            }
+            .tool-card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <h1>Hub 1: B2B Sales &amp; RevOps Tools</h1>
-  <p>RevOps benchmarking calculators for B2B sales and Revenue Operations teams.</p>
-  <ul>
-    <li><a href="b2b-crm-tco-roi-calculator/">B2B CRM Total Cost &amp; Pipeline ROI Calculator</a> — model HubSpot Sales Hub Starter, Professional, and Enterprise costs against your current CRM and outreach stack, with payback period and ROI (USD, GBP, EUR).</li>
-  </ul>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                RevOps<span>Bench</span>
+                <span class="logo-badge">Beta</span>
+            </a>
+            <a href="#tools" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Calculators</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Data-Driven Tools for <span>B2B Sales & RevOps</span> Leaders</h1>
+            <p>Stop guessing your sales tech stack ROI. Use our transparent, benchmark-backed calculators to model total cost of ownership, productivity gains, and outbound scaling metrics.</p>
+            <a href="#tools" class="btn">Explore Free Calculators</a>
+        </section>
+
+        <section id="tools" class="tools-section">
+            <h2 class="section-title">Free Revenue Operations Calculators</h2>
+            <div class="tools-grid">
+
+                <!-- Tool #1 -->
+                <div class="tool-card">
+                    <div>
+                        <span class="tool-badge">CRM Economics</span>
+                        <h3>B2B CRM Total Cost of Ownership & ROI Calculator</h3>
+                        <p>Calculate hidden implementation fees, seat licensing bloat, administrative overhead, and projected pipeline uplift from optimizing your customer relationship management stack.</p>
+                    </div>
+                    <a href="b2b-crm-tco-roi-calculator/" class="tool-link">
+                        Launch CRM Calculator &rarr;
+                    </a>
+                </div>
+
+                <!-- Tool #2 -->
+                <div class="tool-card">
+                    <div>
+                        <span class="tool-badge">Sales Execution</span>
+                        <h3>Outbound Sales Dialer ROI & Productivity Calculator</h3>
+                        <p>Model connection rates, talk time multipliers, SDR ramp-up efficiency, and incremental revenue generated by switching to a modern automated dialing workflow.</p>
+                    </div>
+                    <a href="outbound-sales-dialer-roi-calculator/" class="tool-link">
+                        Launch Dialer Calculator &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="about-container">
+                <h2>About RevOpsBench & Methodology</h2>
+                <p>RevOpsBench was built to eliminate guesswork from modern go-to-market budgeting. Sales leaders and Revenue Operations executives are constantly pitched software tools promising exponential productivity gains, yet reliable financial modeling templates are notoriously hard to find.</p>
+                <p>Our calculators leverage aggregated benchmark data from mid-market and enterprise B2B SaaS organizations. We account for variable ramp times, administrator allocation, platform seat utilization rates, and industry-standard conversion benchmarks to present a realistic outlook on your net operational return.</p>
+                <p>All calculations occur directly in your browser. We do not gate your output behind mandatory sales calls—just honest benchmarks to help you allocate capital wisely.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="affiliate-disclosure">
+                <strong>Affiliate Disclosure:</strong> RevOpsBench is reader-supported. We may earn a referral fee from software vendors mentioned on this site through partner networks like PartnerStack or Impact. This compensation never influences our benchmark formulas, evaluation criteria, or editorial independence. View our recommended partner tools via <a href="https://www.partnerstack.com" rel="sponsored noopener" target="_blank">PartnerStack</a> or <a href="https://impact.com" rel="sponsored noopener" target="_blank">Impact</a>.
+            </div>
+            <p>&copy; <span id="year"></span> RevOpsBench. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
