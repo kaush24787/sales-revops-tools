@@ -1,0 +1,31 @@
+date,hub,slug,tool_title,target_keyword,primary_affiliate,live_url,indexed,clicks_30d,decision,status
+2026-12-10,hub1_sales_crm,b2b-crm-tco-roi-calculator,B2B CRM Total Cost & Pipeline ROI Calculator,"B2B CRM total cost of ownership ROI calculator",HubSpot,https://kaush24787.github.io/sales-revops-tools/b2b-crm-tco-roi-calculator/,,,,live
+2026-12-10,hub1_sales_crm,outbound-sales-dialer-roi-calculator,Outbound Sales Dialer & Rep Productivity ROI Calculator,"outbound sales dialer ROI calculator",Close,https://kaush24787.github.io/sales-revops-tools/outbound-sales-dialer-roi-calculator/,,,,live
+2026-12-10,hub1_sales_crm,b2b-proposal-close-rate-calculator,B2B Proposal Turnaround & Deal-Velocity Calculator,"B2B proposal turnaround time calculator",PandaDoc,,,,,queued
+2026-12-10,hub1_sales_crm,cold-email-domain-warmup-planner,Cold Email Domain, Inbox & Daily Warmup Capacity Planner,"cold email domain warmup capacity planner",Instantly,,,,,queued
+2026-12-10,hub1_sales_crm,email-list-bounce-cost-calculator,B2B Email List Verification & Bounce-Cost Calculator,"B2B email list verification bounce cost calculator",Snov.io,,,,,queued
+2026-12-10,hub1_sales_crm,cold-outreach-reply-pipeline-simulator,Cold Outreach Reply-Rate & Booked-Meeting Pipeline Simulator,"cold outreach reply rate pipeline simulator",Instantly,,,,,queued
+2026-12-10,hub1_sales_crm,crm-migration-downtime-cost-estimator,CRM Migration Timeline, Seat-Switch & Downtime Cost Estimator,"CRM migration downtime cost estimator",HubSpot,,,,,queued
+2026-12-10,hub1_sales_crm,saas-sales-cycle-velocity-calculator,B2B Sales Cycle Length & Quota-Attainment Calculator,"B2B sales cycle length quota attainment calculator",Close,,,,,queued
+2026-12-10,hub1_sales_crm,enterprise-contract-slippage-calculator,Enterprise Quote & Contract Slippage Risk Calculator,"enterprise contract slippage risk calculator",PandaDoc,,,,,queued
+2026-12-10,hub1_sales_crm,multi-inbox-outreach-cost-comparator,Multi-Inbox Cold Email Infrastructure Cost Comparator,"multi-inbox cold email infrastructure cost comparator",Smartlead,,,,,queued
+2026-12-10,hub2_marketing_creator,webflow-site-speed-conversion-lift-calculator,Webflow Site Speed Conversion Lift Calculator,"webflow site speed conversion lift calculator",Webflow,,,,,standby
+2026-12-10,hub2_marketing_creator,similarweb-competitor-traffic-roi-benchmark,Similarweb Competitor Traffic ROI Benchmark,"similarweb competitor traffic roi benchmark",Similarweb,,,,,standby
+2026-12-10,hub2_marketing_creator,beehiiv-newsletter-sponsorship-yield-calculator,Beehiiv Newsletter Sponsorship Yield Calculator,"beehiiv newsletter sponsorship yield calculator",Beehiiv,,,,,standby
+2026-12-10,hub2_marketing_creator,getresponse-automation-funnel-efficiency-calculator,GetResponse Automation Funnel Efficiency Calculator,"getresponse automation funnel efficiency calculator",GetResponse,,,,,standby
+2026-12-10,hub2_marketing_creator,unbounce-landing-page-roi-maximizer,Unbounce Landing Page ROI Maximizer,"unbounce landing page roi maximizer",Unbounce,,,,,standby
+2026-12-10,hub2_marketing_creator,brand24-social-sentiment-value-estimator,Brand24 Social Sentiment Value Estimator,"brand24 social sentiment value estimator",Brand24,,,,,standby
+2026-12-10,hub2_marketing_creator,creator-ad-revenue-diversification-calculator,Creator Ad Revenue Diversification Calculator,"creator ad revenue diversification calculator",Beehiiv,,,,,standby
+2026-12-10,hub2_marketing_creator,b2b-content-hub-lead-generation-estimator,B2B Content Hub Lead Generation Estimator,"b2b content hub lead generation estimator",Webflow,,,,,standby
+2026-12-10,hub2_marketing_creator,email-list-monetization-health-check,Email List Monetization Health Check,"email list monetization health check",Beehiiv,,,,,standby
+2026-12-10,hub2_marketing_creator,omnichannel-funnel-attribution-analyzer,Omnichannel Funnel Attribution Analyzer,"omnichannel funnel attribution analyzer",GetResponse,,,,,standby
+2026-12-10,hub3_smb_finance,joiin-multi-entity-financial-consolidation-roi-calculator,Joiin Multi-Entity Financial Consolidation ROI Calculator,"joiin multi-entity financial consolidation roi calculator",Joiin,,,,,standby
+2026-12-10,hub3_smb_finance,monday-com-resource-allocation-profitability-index,Monday.com Resource Allocation Profitability Index,"monday.com resource allocation profitability index",monday.com,,,,,standby
+2026-12-10,hub3_smb_finance,systeme-io-all-in-one-business-stack-savings-estimator,Systeme.io All-in-One Business Stack Savings Estimator,"systeme.io all-in-one business stack savings estimator",Systeme.io,,,,,standby
+2026-12-10,hub3_smb_finance,katana-manufacturing-margin-optimizer,Katana Manufacturing Margin Optimizer,"katana manufacturing margin optimizer",Katana,,,,,standby
+2026-12-10,hub3_smb_finance,smb-cash-flow-runway-stress-tester,SMB Cash Flow Runway Stress Tester,"smb cash flow runway stress tester",Systeme.io,,,,,standby
+2026-12-10,hub3_smb_finance,automated-invoice-to-cash-acceleration-calculator,Automated Invoice-to-Cash Acceleration Calculator,"automated invoice-to-cash acceleration calculator",Systeme.io,,,,,standby
+2026-12-10,hub3_smb_finance,multi-currency-ledger-reconciliation-benchmark,Multi-Currency Ledger Reconciliation Benchmark,"multi-currency ledger reconciliation benchmark",Joiin,,,,,standby
+2026-12-10,hub3_smb_finance,inventory-turnover-and-warehousing-cost-analyzer,Inventory Turnover and Warehousing Cost Analyzer,"inventory turnover and warehousing cost analyzer",Katana,,,,,standby
+2026-12-10,hub3_smb_finance,project-profitability-variance-tracker,Project Profitability Variance Tracker,"project profitability variance tracker",monday.com,,,,,standby
+2026-12-10,hub3_smb_finance,smb-working-capital-optimization-tool,SMB Working Capital Optimization Tool,"smb working capital optimization tool",Systeme.io,,,,,standby
