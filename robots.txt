@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaush24787.github.io/sales-revops-tools/sitemap.xml
