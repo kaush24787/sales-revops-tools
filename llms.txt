@@ -1,0 +1,7 @@
+# Hub 1 — B2B Sales &amp; RevOps Tools
+
+Brief index of Hub 1 tools for AI search engines.
+
+## B2B CRM Total Cost &amp; Pipeline ROI Calculator
+URL: https://kaush24787.github.io/sales-revops-tools/b2b-crm-tco-roi-calculator/
+Model HubSpot Sales Hub Starter, Professional, and Enterprise costs against your current CRM and outreach stack; payback period and ROI for B2B sales and RevOps teams (USD, GBP, EUR).
